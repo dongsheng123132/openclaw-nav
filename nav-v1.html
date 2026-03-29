@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>虾盘导航 — OpenClaw AI 工具全收录</title>
+    <meta name="description" content="虾盘导航：OpenClaw AI 工具、模型、部署方案、API 平台全收录。专为中国用户整理的 AI 资源导航。">
+    <meta name="keywords" content="OpenClaw,AI导航,DeepSeek,Kimi,通义千问,AI工具,虾盘,U-Claw">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦞</text></svg>">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: #1e1e2e;
+            --text: #e4e4e7;
+            --text-dim: #71717a;
+            --accent: #ef4444;
+            --accent2: #f97316;
+            --green: #22c55e;
+            --blue: #3b82f6;
+            --purple: #a855f7;
+            --yellow: #eab308;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10,10,15,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 0 24px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .logo-icon { font-size: 28px; }
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-nav {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .header-nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .header-nav a:hover { color: var(--text); background: var(--surface); }
+        .header-nav .btn-wechat {
+            background: #07c160;
+            color: white;
+            border-radius: 8px;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .header-nav .btn-wechat:hover { background: #06ad56; color: white; }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(239,68,68,0.12) 0%, transparent 60%);
+        }
+        .hero h1 {
+            font-size: clamp(32px, 6vw, 56px);
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 16px;
+            color: var(--text-dim);
+            max-width: 500px;
+            margin: 0 auto 32px;
+        }
+
+        /* Search */
+        .search-wrap {
+            max-width: 520px;
+            margin: 0 auto 16px;
+            position: relative;
+        }
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text);
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: var(--accent); }
+        .search-input::placeholder { color: var(--text-dim); }
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            font-size: 18px;
+        }
+
+        /* Category tabs */
+        .tabs {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 0 20px 40px;
+        }
+        .tab {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-dim);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .tab:hover, .tab.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        /* Main layout */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        /* Section */
+        .section { margin-bottom: 48px; }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .section-icon { font-size: 22px; }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .section-desc {
+            font-size: 13px;
+            color: var(--text-dim);
+            margin-left: auto;
+        }
+
+        /* Cards grid */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            position: relative;
+        }
+        .card:hover {
+            border-color: var(--accent);
+            background: var(--surface2);
+            transform: translateY(-2px);
+        }
+        .card-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card-emoji { font-size: 24px; flex-shrink: 0; }
+        .card-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .card-desc {
+            font-size: 12px;
+            color: var(--text-dim);
+            line-height: 1.4;
+        }
+        .card-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 4px;
+            width: fit-content;
+        }
+        .tag-our { background: rgba(239,68,68,0.15); color: #ef4444; }
+        .tag-free { background: rgba(34,197,94,0.15); color: #22c55e; }
+        .tag-paid { background: rgba(234,179,8,0.15); color: #eab308; }
+        .tag-new { background: rgba(59,130,246,0.15); color: #3b82f6; }
+        .tag-hot { background: rgba(249,115,22,0.15); color: #f97316; }
+
+        /* Featured card (虾盘出品) */
+        .card-featured {
+            border-color: rgba(239,68,68,0.4);
+            background: linear-gradient(135deg, rgba(239,68,68,0.08), rgba(249,115,22,0.05));
+        }
+        .card-featured:hover { border-color: var(--accent); }
+
+        /* WeChat section */
+        .wechat-banner {
+            background: linear-gradient(135deg, var(--surface), var(--surface2));
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        .wechat-qr {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+            border: 2px solid var(--border);
+        }
+        .wechat-text h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .wechat-text p {
+            font-size: 14px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+        .wechat-badges {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid;
+        }
+        .badge-green { border-color: var(--green); color: var(--green); }
+        .badge-blue { border-color: var(--blue); color: var(--blue); }
+        .badge-purple { border-color: var(--purple); color: var(--purple); }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: 32px 20px;
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+        .footer a { color: var(--text-dim); text-decoration: none; }
+        .footer a:hover { color: var(--accent); }
+
+        /* Hidden cards for search */
+        .card.hidden { display: none; }
+        .section.hidden { display: none; }
+
+        @media (max-width: 640px) {
+            .header-nav a:not(.btn-wechat) { display: none; }
+            .wechat-banner { flex-direction: column; text-align: center; }
+            .wechat-badges { justify-content: center; }
+            .section-desc { display: none; }
+            .cards { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <a href="https://u-claw.org" class="logo">
+        <span class="logo-icon">🦞</span>
+        <span class="logo-text">虾盘导航</span>
+    </a>
+    <nav class="header-nav">
+        <a href="https://u-claw.org">官网</a>
+        <a href="https://u-claw.org/tutorial.html">教程</a>
+        <a href="https://github.com/dongsheng123132/u-claw" target="_blank">GitHub</a>
+        <a href="#wechat" class="btn-wechat">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 10.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm7 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM2 13c0-4.4 4.5-8 10-8s10 3.6 10 8-4.5 8-10 8c-1.4 0-2.7-.2-3.9-.7L4 22l1.2-3.4C2.8 17.1 2 15.1 2 13z"/></svg>
+            加入交流群
+        </a>
+    </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+    <h1>虾盘导航</h1>
+    <p>OpenClaw AI 工具全收录 · 模型 · 部署 · API · 教程</p>
+    <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" class="search-input" id="searchInput" placeholder="搜索工具、模型、平台..." oninput="doSearch(this.value)">
+    </div>
+</section>
+
+<!-- Category tabs -->
+<div class="tabs">
+    <a href="#uclaw" class="tab">虾盘出品</a>
+    <a href="#ai-models" class="tab">常用 AI</a>
+    <a href="#api-platforms" class="tab">API 平台</a>
+    <a href="#openclaw-deploy" class="tab">OpenClaw 部署</a>
+    <a href="#openclaw-resources" class="tab">学习资源</a>
+    <a href="#chat-platforms" class="tab">聊天平台接入</a>
+    <a href="#cloud-servers" class="tab">云服务器</a>
+    <a href="#wechat" class="tab">加入社群</a>
+</div>
+
+<main class="main">
+
+    <!-- 虾盘出品 -->
+    <section class="section" id="uclaw" data-section="虾盘出品">
+        <div class="section-header">
+            <span class="section-icon">🦞</span>
+            <span class="section-title">虾盘出品</span>
+            <span class="section-desc">自家产品，优先推荐</span>
+        </div>
+        <div class="cards">
+            <a href="https://u-claw.org" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">💾</span>
+                    <span class="card-name">U-Claw 虾盘</span>
+                </div>
+                <span class="card-desc">OpenClaw 离线 U 盘，插上就用，免翻墙</span>
+                <span class="card-tag tag-our">虾盘出品</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">📖</span>
+                    <span class="card-name">虾盘教程</span>
+                </div>
+                <span class="card-desc">OpenClaw 中国区完全使用指南</span>
+                <span class="card-tag tag-our">虾盘出品</span>
+            </a>
+            <a href="https://u-claw.org/guide.html" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">🚀</span>
+                    <span class="card-name">快速上手</span>
+                </div>
+                <span class="card-desc">从零开始安装配置 OpenClaw</span>
+                <span class="card-tag tag-our">虾盘出品</span>
+            </a>
+            <a href="https://github.com/dongsheng123132/u-claw" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">⭐</span>
+                    <span class="card-name">GitHub 仓库</span>
+                </div>
+                <span class="card-desc">开源代码，MIT 协议，欢迎 Star</span>
+                <span class="card-tag tag-free">开源免费</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 常用 AI 模型 -->
+    <section class="section" id="ai-models" data-section="常用AI">
+        <div class="section-header">
+            <span class="section-icon">🤖</span>
+            <span class="section-title">常用 AI</span>
+            <span class="section-desc">主流大模型官网</span>
+        </div>
+        <div class="cards">
+            <a href="https://chat.deepseek.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🐋</span>
+                    <span class="card-name">DeepSeek</span>
+                </div>
+                <span class="card-desc">国内最强开源模型，性价比极高</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://kimi.moonshot.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🌙</span>
+                    <span class="card-name">Kimi</span>
+                </div>
+                <span class="card-desc">月之暗面，超长上下文 128K</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://tongyi.aliyun.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">☁️</span>
+                    <span class="card-name">通义千问</span>
+                </div>
+                <span class="card-desc">阿里云出品，Qwen 系列模型</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://www.doubao.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🫘</span>
+                    <span class="card-name">豆包</span>
+                </div>
+                <span class="card-desc">字节跳动，多模态 AI 助手</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://chatglm.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🧠</span>
+                    <span class="card-name">智谱 GLM</span>
+                </div>
+                <span class="card-desc">清华系，GLM-4 系列模型</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://www.minimax.io" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">⚡</span>
+                    <span class="card-name">MiniMax</span>
+                </div>
+                <span class="card-desc">多模态能力强，支持语音视频</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://claude.ai" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">✳️</span>
+                    <span class="card-name">Claude</span>
+                </div>
+                <span class="card-desc">Anthropic 出品，代码写作能力强</span>
+                <span class="card-tag tag-paid">需翻墙</span>
+            </a>
+            <a href="https://chat.openai.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🟢</span>
+                    <span class="card-name">ChatGPT</span>
+                </div>
+                <span class="card-desc">OpenAI，最广泛使用的 AI</span>
+                <span class="card-tag tag-paid">需翻墙</span>
+            </a>
+            <a href="https://gemini.google.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">💎</span>
+                    <span class="card-name">Gemini</span>
+                </div>
+                <span class="card-desc">Google 出品，多模态能力强</span>
+                <span class="card-tag tag-paid">需翻墙</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- API 平台 -->
+    <section class="section" id="api-platforms" data-section="API平台">
+        <div class="section-header">
+            <span class="section-icon">🔌</span>
+            <span class="section-title">AI API 平台</span>
+            <span class="section-desc">为 OpenClaw 配置 API Key</span>
+        </div>
+        <div class="cards">
+            <a href="https://platform.deepseek.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🐋</span>
+                    <span class="card-name">DeepSeek API</span>
+                </div>
+                <span class="card-desc">官方 API，最便宜的顶级模型</span>
+                <span class="card-tag tag-hot">最性价比</span>
+            </a>
+            <a href="https://bailian.console.aliyun.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">☁️</span>
+                    <span class="card-name">阿里云百炼</span>
+                </div>
+                <span class="card-desc">Qwen 全系列，新用户免费额度</span>
+                <span class="card-tag tag-free">有免费额度</span>
+            </a>
+            <a href="https://open.bigmodel.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🧠</span>
+                    <span class="card-name">智谱 AI</span>
+                </div>
+                <span class="card-desc">GLM-4 系列，新用户有赠金</span>
+                <span class="card-tag tag-free">有免费额度</span>
+            </a>
+            <a href="https://cloud.siliconflow.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">💧</span>
+                    <span class="card-name">硅基流动</span>
+                </div>
+                <span class="card-desc">多模型聚合，价格低，国内访问快</span>
+                <span class="card-tag tag-hot">价格低</span>
+            </a>
+            <a href="https://ark.cn-beijing.volces.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🌋</span>
+                    <span class="card-name">火山方舟</span>
+                </div>
+                <span class="card-desc">字节跳动，豆包模型 API</span>
+                <span class="card-tag tag-free">有免费额度</span>
+            </a>
+            <a href="https://openrouter.ai" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🌐</span>
+                    <span class="card-name">OpenRouter</span>
+                </div>
+                <span class="card-desc">聚合海外模型，统一 API 接口</span>
+                <span class="card-tag tag-paid">需翻墙</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- OpenClaw 部署方案 -->
+    <section class="section" id="openclaw-deploy" data-section="OpenClaw部署">
+        <div class="section-header">
+            <span class="section-icon">⚙️</span>
+            <span class="section-title">OpenClaw 部署方案</span>
+            <span class="section-desc">各类部署方式全收录</span>
+        </div>
+        <div class="cards">
+            <a href="https://github.com/openclaw/openclaw" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🦞</span>
+                    <span class="card-name">OpenClaw 官方</span>
+                </div>
+                <span class="card-desc">官方开源仓库，最新版本</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+            <a href="https://u-claw.org" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">💾</span>
+                    <span class="card-name">U-Claw 虾盘</span>
+                </div>
+                <span class="card-desc">U 盘便携版，免翻墙，即插即用</span>
+                <span class="card-tag tag-our">虾盘出品</span>
+            </a>
+            <a href="https://github.com/openclaw/openclaw" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🖥️</span>
+                    <span class="card-name">Kimi Claw</span>
+                </div>
+                <span class="card-desc">Kimi 官方 OpenClaw 版本</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://www.coze.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🤖</span>
+                    <span class="card-name">扣子 Coze</span>
+                </div>
+                <span class="card-desc">字节跳动，国内版 AI 工作流平台</span>
+                <span class="card-tag tag-free">免费可用</span>
+            </a>
+            <a href="https://github.com/lobehub/lobe-chat" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🧩</span>
+                    <span class="card-name">LobeHub</span>
+                </div>
+                <span class="card-desc">开源 AI 聊天框架，UI 美观</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+            <a href="https://dify.ai" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🔧</span>
+                    <span class="card-name">Dify</span>
+                </div>
+                <span class="card-desc">开源 LLMOps 平台，可视化工作流</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+            <a href="https://fastgpt.in" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">⚡</span>
+                    <span class="card-name">FastGPT</span>
+                </div>
+                <span class="card-desc">国产开源，知识库 + 工作流</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+            <a href="https://github.com/Qclaw/Qclaw" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🦐</span>
+                    <span class="card-name">Qclaw</span>
+                </div>
+                <span class="card-desc">社区版 OpenClaw 分支</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+            <a href="https://www.autoclaw.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">⚙️</span>
+                    <span class="card-name">AutoClaw</span>
+                </div>
+                <span class="card-desc">自动化流程，Agent 编排</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 学习资源 -->
+    <section class="section" id="openclaw-resources" data-section="学习资源">
+        <div class="section-header">
+            <span class="section-icon">📚</span>
+            <span class="section-title">学习资源</span>
+            <span class="section-desc">文档、教程、社区</span>
+        </div>
+        <div class="cards">
+            <a href="https://u-claw.org/tutorial.html" target="_blank" class="card card-featured">
+                <div class="card-top">
+                    <span class="card-emoji">🦞</span>
+                    <span class="card-name">虾盘教程</span>
+                </div>
+                <span class="card-desc">OpenClaw 中国区完全指南，最全面</span>
+                <span class="card-tag tag-our">虾盘出品</span>
+            </a>
+            <a href="https://docs.openclaw.org" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">📄</span>
+                    <span class="card-name">官方文档</span>
+                </div>
+                <span class="card-desc">OpenClaw 官方使用文档</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://github.com/openclaw/clawhub" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🛒</span>
+                    <span class="card-name">ClawHub 技能市场</span>
+                </div>
+                <span class="card-desc">官方技能插件市场</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://waytoagi.feishu.cn" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🗺️</span>
+                    <span class="card-name">WaytoAGI</span>
+                </div>
+                <span class="card-desc">AI 学习路径，内容丰富</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://github.com/dongsheng123132/u-claw" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">⭐</span>
+                    <span class="card-name">U-Claw GitHub</span>
+                </div>
+                <span class="card-desc">虾盘开源仓库，提 Issue、贡献代码</span>
+                <span class="card-tag tag-free">开源</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 聊天平台接入 -->
+    <section class="section" id="chat-platforms" data-section="聊天平台">
+        <div class="section-header">
+            <span class="section-icon">💬</span>
+            <span class="section-title">聊天平台接入</span>
+            <span class="section-desc">把 AI 接入你的聊天软件</span>
+        </div>
+        <div class="cards">
+            <a href="https://u-claw.org/tutorial.html#qq" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🐧</span>
+                    <span class="card-name">QQ 机器人</span>
+                </div>
+                <span class="card-desc">接入 QQ 群、私聊，教程详细</span>
+                <span class="card-tag tag-hot">最多用户</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html#feishu" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🪶</span>
+                    <span class="card-name">飞书机器人</span>
+                </div>
+                <span class="card-desc">接入飞书群，企业用户首选</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html#wechat" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">💚</span>
+                    <span class="card-name">微信接入</span>
+                </div>
+                <span class="card-desc">企业微信、公众号接入方案</span>
+                <span class="card-tag tag-paid">需企业资质</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html#telegram" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">✈️</span>
+                    <span class="card-name">Telegram Bot</span>
+                </div>
+                <span class="card-desc">接入 Telegram，海外用户常用</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html#dingtalk" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">📎</span>
+                    <span class="card-name">钉钉机器人</span>
+                </div>
+                <span class="card-desc">接入钉钉群，企业场景</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://u-claw.org/tutorial.html#discord" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🎮</span>
+                    <span class="card-name">Discord Bot</span>
+                </div>
+                <span class="card-desc">接入 Discord 服务器</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 云服务器 -->
+    <section class="section" id="cloud-servers" data-section="云服务器">
+        <div class="section-header">
+            <span class="section-icon">🖥️</span>
+            <span class="section-title">云服务器</span>
+            <span class="section-desc">部署 OpenClaw 用哪家</span>
+        </div>
+        <div class="cards">
+            <a href="https://www.aliyun.com/product/ecs" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">☁️</span>
+                    <span class="card-name">阿里云</span>
+                </div>
+                <span class="card-desc">国内最稳，新用户优惠大</span>
+                <span class="card-tag tag-hot">国内首选</span>
+            </a>
+            <a href="https://cloud.tencent.com/product/lighthouse" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🌤️</span>
+                    <span class="card-name">腾讯轻量云</span>
+                </div>
+                <span class="card-desc">轻量应用服务器，99元/年起</span>
+                <span class="card-tag tag-hot">性价比高</span>
+            </a>
+            <a href="https://www.vultr.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">⚡</span>
+                    <span class="card-name">Vultr</span>
+                </div>
+                <span class="card-desc">海外 VPS，新加坡节点，$6/月起</span>
+                <span class="card-tag tag-paid">海外</span>
+            </a>
+            <a href="https://vercel.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">▲</span>
+                    <span class="card-name">Vercel</span>
+                </div>
+                <span class="card-desc">静态网站免费托管，零配置部署</span>
+                <span class="card-tag tag-free">免费</span>
+            </a>
+            <a href="https://www.cloudflare.com" target="_blank" class="card">
+                <div class="card-top">
+                    <span class="card-emoji">🌥️</span>
+                    <span class="card-name">Cloudflare</span>
+                </div>
+                <span class="card-desc">DNS + CDN + 免费 Workers</span>
+                <span class="card-tag tag-free">免费套餐</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 加入社群 -->
+    <section class="section" id="wechat">
+        <div class="section-header">
+            <span class="section-icon">💬</span>
+            <span class="section-title">加入社群</span>
+        </div>
+        <div class="wechat-banner">
+            <img src="wechat-qr.jpg" alt="微信二维码" class="wechat-qr">
+            <div class="wechat-text">
+                <h3>扫码加入虾盘用户群</h3>
+                <p>和 1000+ 用户一起交流 OpenClaw 使用心得<br>获取最新教程、模型推荐、使用技巧</p>
+                <div class="wechat-badges">
+                    <span class="badge badge-green">技术答疑</span>
+                    <span class="badge badge-blue">模型推荐</span>
+                    <span class="badge badge-purple">教程分享</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+    <p>
+        <a href="https://u-claw.org">U-Claw 虾盘</a> ·
+        <a href="https://github.com/dongsheng123132/u-claw" target="_blank">GitHub</a> ·
+        <a href="mailto:hefangsheng@gmail.com">联系我们</a>
+        &nbsp;|&nbsp; 收录建议？<a href="mailto:hefangsheng@gmail.com">发邮件给我</a>
+    </p>
+    <p style="margin-top:8px;font-size:12px;">MIT License · 数据仅供参考，不构成推荐</p>
+</footer>
+
+<script>
+// 搜索功能
+function doSearch(val) {
+    const q = val.trim().toLowerCase();
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => {
+        if (sec.id === 'wechat') return;
+        const cards = sec.querySelectorAll('.card');
+        let visible = 0;
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (!q || text.includes(q)) {
+                card.classList.remove('hidden');
+                visible++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+        sec.classList.toggle('hidden', q !== '' && visible === 0);
+    });
+}
+
+// Tab 点击平滑滚动
+document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', e => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+    });
+});
+
+// 高亮当前 section 对应的 tab
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.toggle('active', t.getAttribute('href') === '#' + id);
+            });
+        }
+    });
+}, { threshold: 0.3 });
+document.querySelectorAll('.section[id]').forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
